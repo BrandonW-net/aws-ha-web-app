@@ -1,0 +1,11 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+
+# local notes, not part of the project
+START-HERE.md
+project-1-ha-web-app-build-guide.md
