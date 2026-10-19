@@ -1,4 +1,4 @@
-# Self-Healing Multi-AZ Web App on AWS
+# Highly Available Multi-AZ Web App on AWS
 
 This is the first of five projects I'm building on my way to a cloud engineer role. I wanted to build the thing people mean when they say "highly available," a web app that stays up when a server dies or a whole data-center zone goes down, instead of just reading about it. So I built it by hand in the AWS console, tested it by breaking it on purpose, and tore it all down the same day so it wouldn't keep costing money.
 
