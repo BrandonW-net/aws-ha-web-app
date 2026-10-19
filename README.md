@@ -1,4 +1,4 @@
-# Highly Available Web App on AWS
+# Self-Healing Multi-AZ Web App on AWS
 
 This is the first of five projects I'm building on my way to a cloud engineer role. I wanted to build the thing people mean when they say "highly available," a web app that stays up when a server dies or a whole data-center zone goes down, instead of just reading about it. So I built it by hand in the AWS console, tested it by breaking it on purpose, and tore it all down the same day so it wouldn't keep costing money.
 
@@ -14,7 +14,7 @@ The fix is to stop depending on any single thing. You run the app on two servers
 
 ![Architecture diagram](docs/architecture.png)
 
-Traffic comes in through the load balancer, which is the only thing exposed to the internet. It passes requests to the web servers, which sit in private subnets with no public IP. The web servers talk to the database, which is also private. The only way anything private reaches the internet is outbound, through the NAT gateway, for things like OS updates.
+Traffic comes in through the load balancer, which is the only thing exposed to the internet. It passes requests to the web servers, which sit in private subnets with no public IP. The web servers are the only thing allowed to reach the database, which is also private (rds-sg only accepts traffic from web-sg). The demo page doesn't query it yet. The database is there to show the private, Multi-AZ data layer. The only way anything private reaches the internet is outbound, through the NAT gateway, for things like OS updates.
 
 The firewall rules (security groups) are chained so each layer only trusts the layer in front of it. The internet can reach the load balancer. Only the load balancer can reach the web servers. Only the web servers can reach the database. They reference each other by group instead of by IP address, so the rules stay correct even as servers get created and destroyed.
 
